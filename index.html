@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gameday Walls – Free NFL Wallpapers for Your Phone</title>
+<meta name="description" content="Free NFL wallpaper packs for iPhone and Android. Pick your team and download instantly. New pack every week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--mute:#5b6678;--line:#e2e8f0;--soft:#f6f8fb;--a:#003594;--b:#869397;--r:16px}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 32px}}
+
+.topbar{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;font-weight:500;padding:9px 14px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;margin-left:22px}
+
+.btn{display:flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:1.05rem;min-height:52px;padding:0 26px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;width:100%;transition:filter .15s}
+.btn.main{background:var(--a);border-color:var(--a);color:#fff}
+.btn.auto{width:auto}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.team:focus-visible,summary:focus-visible,.close:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.hidden{display:none!important}
+
+/* HERO */
+.hero{display:grid;gap:28px;padding:34px 0 40px;text-align:center}
+.hero h1{font-size:clamp(2.1rem,7.5vw,4rem);line-height:1.06;font-weight:800;letter-spacing:-.035em}
+.hero p.sub{margin:14px auto 22px;font-size:clamp(1.05rem,3.2vw,1.25rem);color:var(--mute);max-width:36em}
+.cta{display:flex;flex-direction:column;gap:12px;align-items:center}
+.ticks{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;font-size:.92rem;color:var(--mute);font-weight:500}
+.ticks li::before{content:"✓";color:var(--a);font-weight:800;margin-right:6px}
+.phone{justify-self:center;width:170px;height:350px;border:8px solid var(--ink);border-radius:34px;background:linear-gradient(165deg,var(--a),var(--b));display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;box-shadow:0 22px 44px rgba(15,23,42,.22);position:relative;overflow:hidden;text-align:left}
+.phone::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:58px;height:15px;background:var(--ink);border-radius:10px}
+.phone b{font-size:4.3rem;font-weight:800;line-height:.85;letter-spacing:-.05em}
+.phone span{font-weight:700;margin-top:6px}
+@media(min-width:900px){
+  .hero{grid-template-columns:1.2fr .8fr;text-align:left;align-items:center;padding:72px 0 64px;gap:48px}
+  .hero p.sub{margin-left:0}
+  .cta{flex-direction:row}
+  .ticks{justify-content:flex-start}
+  .phone{width:250px;height:510px;border-width:10px;border-radius:44px;padding:24px}
+  .phone::before{width:84px;height:20px}
+  .phone b{font-size:6.4rem}
+  .phone span{font-size:1.15rem}
+}
+
+/* SECTIONS */
+section{padding:48px 0}
+@media(min-width:900px){section{padding:72px 0}}
+.soft{background:var(--soft);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:8px}
+.lead{color:var(--mute);margin-bottom:26px;font-size:1.05rem}
+
+/* TEAMS */
+.teams{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.teams{grid-template-columns:repeat(4,1fr);gap:18px}}
+.team{font:inherit;text-align:left;border:2px solid var(--line);border-radius:var(--r);background:#fff;padding:0;cursor:pointer;overflow:hidden;color:var(--ink);transition:border-color .15s}
+.team i{display:block;height:84px;background:linear-gradient(160deg,var(--ta),var(--tb))}
+@media(min-width:760px){.team i{height:110px}}
+.team span{display:block;padding:12px 14px;font-weight:700}
+.team small{display:block;font-weight:500;color:var(--mute);font-size:.8rem}
+.team[aria-pressed="true"]{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+
+/* PACKS */
+.panel{display:grid;gap:26px;margin-top:34px}
+@media(min-width:860px){.panel{grid-template-columns:1fr 1fr;gap:28px}}
+.pack{border:2px solid var(--line);border-radius:var(--r);padding:24px 20px 22px;display:flex;flex-direction:column;gap:14px;background:#fff;position:relative}
+@media(min-width:860px){.pack{padding:30px 28px 26px}}
+.pack.best{border-color:var(--a)}
+.tag{position:absolute;top:-13px;left:20px;background:var(--a);color:#fff;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:99px}
+.pack h3{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.pack .sub{color:var(--mute);font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;border-radius:12px;overflow:hidden}
+@media(min-width:560px){.grid{grid-template-columns:repeat(6,1fr)}}
+.tile{aspect-ratio:9/16;background:linear-gradient(160deg,var(--a),var(--b));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:7px}
+.tile b{font-size:clamp(1.5rem,6vw,2.1rem);font-weight:800;line-height:.9;letter-spacing:-.04em}
+.tile span{font-size:.58rem;font-weight:600;opacity:.9;line-height:1.2}
+.blur .tile{filter:blur(5px)}
+.lockmsg{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,23,42,.5);color:#fff;font-weight:800;font-size:1.15rem;text-align:center;padding:10px}
+.note{font-size:.85rem;color:var(--mute)}
+
+/* STEPS */
+.steps{display:grid;gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:20px}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step h3{font-size:1.1rem;margin-bottom:6px}
+.step p{color:var(--mute)}
+
+/* FAQ */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--mute)}
+
+footer{background:var(--soft);border-top:1px solid var(--line);padding:32px 0 48px;font-size:.85rem;color:var(--mute)}
+footer a{color:inherit}
+footer p+p{margin-top:10px}
+
+/* MODAL */
+dialog{border:0;border-radius:var(--r);padding:26px;max-width:460px;width:calc(100% - 28px);font-family:inherit;color:var(--ink)}
+dialog::backdrop{background:rgba(15,23,42,.6)}
+dialog h3{font-size:1.4rem;font-weight:800;margin-bottom:8px;padding-right:30px}
+dialog p{margin-bottom:12px;color:var(--mute)}
+.close{position:absolute;top:12px;right:14px;border:0;background:none;font-size:1.7rem;cursor:pointer;line-height:1;color:var(--ink);padding:6px}
+#lockerSlot{border:2px dashed var(--line);border-radius:12px;padding:18px;margin:12px 0;text-align:center;color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Gameday Walls</div>
+    <div class="nav"><a href="#teams">Free packs</a><a href="#faq">FAQ</a></div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Free NFL wallpapers for your phone</h1>
+    <p class="sub">Pick your team and download in seconds. Made for iPhone and Android. A new team pack every week.</p>
+    <div class="cta">
+      <a class="btn main auto" href="#teams">Choose your team</a>
+    </div>
+    <ul class="ticks">
+      <li>Free pack, no sign-up</li>
+      <li>Instant download</li>
+      <li>iPhone and Android</li>
+    </ul>
+  </div>
+  <div class="phone" aria-hidden="true"><b id="phoneNum">88</b><span id="phoneName">Dallas</span></div>
+</header>
+
+<section id="teams" class="soft">
+  <div class="wrap">
+    <h2>Pick your team</h2>
+    <p class="lead">Tap a team to see its packs.</p>
+    <div class="teams" id="teamList"></div>
+
+    <div class="panel">
+      <article class="pack">
+        <span class="tag" id="weeklyTag"></span>
+        <h3>Free pack</h3>
+        <p class="sub" id="freeSub"></p>
+        <div class="grid" id="freeGrid"></div>
+        <a class="btn main" id="freeBtn" href="#" download>Download free pack</a>
+        <p class="note">No email needed.</p>
+      </article>
+
+      <article class="pack best">
+        <span class="tag">Full collection</span>
+        <h3>Pro pack</h3>
+        <p class="sub" id="proSub"></p>
+        <div class="grid blur" id="proGrid"></div>
+        <a class="btn main hidden" id="proDownload" href="#" download>Download Pro pack</a>
+        <button class="btn" id="proBtn" type="button">Get the Pro pack free</button>
+        <p class="note" id="proNote">Requires a quick sign-up with your email and ZIP code. You may receive offers by email.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Three steps, about a minute.</p>
+    <div class="steps">
+      <div class="step"><h3>1. Pick your team</h3><p>Choose a team from the list above.</p></div>
+      <div class="step"><h3>2. Download the free pack</h3><p>Tap download. It saves straight to your phone.</p></div>
+      <div class="step"><h3>3. Set your wallpaper</h3><p>Open a photo, tap Share, then Use as Wallpaper.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="soft">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <p class="lead">Quick answers before you download.</p>
+    <details><summary>Is the free pack really free?</summary><p>Yes. No payment and no email for the free pack.</p></details>
+    <details><summary>Why do the Pro packs ask for my email and ZIP code?</summary><p>The Pro packs are unlocked through a short sign-up offered by our partners. That is how we keep the site free. You get the pack after you complete it.</p></details>
+    <details><summary>Will I get emails?</summary><p>You may receive offers from our partners by email. You can unsubscribe at any time.</p></details>
+    <details><summary>Are these official NFL wallpapers?</summary><p>No. They are fan-made designs and are not affiliated with or endorsed by the NFL or any team.</p></details>
+    <details><summary>Something went wrong. Who do I contact?</summary><p>Email us at the address below and we will help.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Gameday Walls is a fan-made project. Not affiliated with or endorsed by the NFL or any team. Team names are used for identification only.</p>
+    <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:you@example.com">you@example.com</a></p>
+  </div>
+</footer>
+
+<dialog id="lockerModal">
+  <button class="close" id="closeModal" aria-label="Close">&times;</button>
+  <h3 id="modalTitle">Get the Pro pack</h3>
+  <p>Complete the short sign-up below to unlock your pack. It asks for your <strong>email and ZIP code</strong>. By continuing you agree to receive offers by email. You can unsubscribe at any time.</p>
+
+  <!-- ▼▼ PASTE YOUR CPA LOCKER CODE HERE (CPAGrip / OGAds / AdBlueMedia) ▼▼ -->
+  <div id="lockerSlot">Locker goes here</div>
+  <!-- ▲▲ END LOCKER ▲▲ -->
+
+  <button class="btn hidden" id="demoUnlock" type="button">Simulate completed offer (test only)</button>
+  <p class="note">Trouble unlocking? Email us and we will send the pack.</p>
+</dialog>
+
+<script>
+/* ===== EDIT: teams + your real download links ===== */
+const TEAMS = [
+  {id:"dal", name:"Dallas", a:"#003594", b:"#869397", num:"88", free:"packs/dallas-free.zip", pro:"packs/dallas-pro.zip"},
+  {id:"phi", name:"Eagles", a:"#004C54", b:"#A5ACAF", num:"11", free:"packs/eagles-free.zip", pro:"packs/eagles-pro.zip"},
+  {id:"kc",  name:"Chiefs", a:"#E31837", b:"#FFB81C", num:"15", free:"packs/chiefs-free.zip", pro:"packs/chiefs-pro.zip"},
+  {id:"sf",  name:"49ers",  a:"#AA0000", b:"#B3995D", num:"85", free:"packs/49ers-free.zip",  pro:"packs/49ers-pro.zip"}
+];
+const FEATURED = "dal"; // Pack of the Week: change weekly
+/* ================================================== */
+
+const $ = id => document.getElementById(id);
+let cur = TEAMS.find(t => t.id === FEATURED) || TEAMS[0];
+
+function track(e,d){
+  try{ if(window.gtag) gtag("event",e,d||{}); }catch(x){}
+  try{ if(window.plausible) plausible(e,{props:d||{}}); }catch(x){}
+}
+function tiles(t,n){
+  let h=""; for(let i=1;i<=n;i++) h+=`<div class="tile"><b>${t.num}</b><span>${t.name} ${String(i).padStart(2,"0")}</span></div>`;
+  return h;
+}
+function isOpen(t){ try{return localStorage.getItem("pro_"+t.id)==="1"}catch(e){return false} }
+
+$("topbar").textContent = "This week's featured pack: " + (TEAMS.find(t=>t.id===FEATURED)||TEAMS[0]).name;
+
+TEAMS.forEach(t=>{
+  const b=document.createElement("button");
+  b.className="team"; b.dataset.id=t.id;
+  b.style.setProperty("--ta",t.a); b.style.setProperty("--tb",t.b);
+  b.innerHTML=`<i></i><span>${t.name}<small>${t.id===FEATURED?"Pack of the week":"Team pack"}</small></span>`;
+  b.onclick=()=>{cur=t;render();track("team_view",{team:t.id})};
+  $("teamList").appendChild(b);
+});
+
+function render(){
+  const s=document.documentElement.style;
+  s.setProperty("--a",cur.a); s.setProperty("--b",cur.b);
+  $("phoneNum").textContent=cur.num; $("phoneName").textContent=cur.name;
+  $("freeSub").textContent="6 free "+cur.name+" wallpapers. Instant download.";
+  $("proSub").textContent="30 wallpapers in 4K: the full "+cur.name+" collection.";
+  $("freeGrid").innerHTML=tiles(cur,6);
+  const o=isOpen(cur);
+  $("proGrid").innerHTML=tiles(cur,6)+(o?"":'<div class="lockmsg">30 wallpapers in 4K</div>');
+  $("freeBtn").href=cur.free; $("proDownload").href=cur.pro;
+  $("weeklyTag").textContent=cur.id===FEATURED?"Pack of the week":"Team pack";
+  $("proBtn").classList.toggle("hidden",o); $("proNote").classList.toggle("hidden",o);
+  $("proDownload").classList.toggle("hidden",!o);
+  $("proGrid").classList.toggle("blur",!o);
+  $("modalTitle").textContent="Get the "+cur.name+" Pro pack";
+  document.querySelectorAll(".team").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===cur.id));
+}
+
+$("freeBtn").addEventListener("click",()=>track("free_download",{team:cur.id}));
+$("proDownload").addEventListener("click",()=>track("pro_download",{team:cur.id}));
+const modal=$("lockerModal");
+$("proBtn").onclick=()=>{track("pro_click",{team:cur.id});modal.showModal()};
+$("closeModal").onclick=()=>modal.close();
+
+/* call when the CPA locker confirms the offer is completed */
+window.onLockerComplete=function(){
+  try{localStorage.setItem("pro_"+cur.id,"1")}catch(e){}
+  track("pro_unlocked",{team:cur.id}); modal.close(); render();
+};
+if(location.search.includes("demo")){
+  $("demoUnlock").classList.remove("hidden");
+  $("demoUnlock").onclick=window.onLockerComplete;
+}
+render();
+</script>
+</body>
+</html>
