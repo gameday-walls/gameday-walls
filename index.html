@@ -78,9 +78,11 @@ h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.025em;l
 .pack .sub{color:var(--mute);font-size:.98rem}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;border-radius:12px;overflow:hidden}
 @media(min-width:560px){.grid{grid-template-columns:repeat(6,1fr)}}
-.tile{aspect-ratio:9/16;background:linear-gradient(160deg,var(--a),var(--b));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:7px}
+.tile{position:relative;overflow:hidden;aspect-ratio:9/16;background:linear-gradient(160deg,var(--a),var(--b));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:7px}
 .tile b{font-size:clamp(1.5rem,6vw,2.1rem);font-weight:800;line-height:.9;letter-spacing:-.04em}
 .tile span{font-size:.58rem;font-weight:600;opacity:.9;line-height:1.2}
+.tile img,.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.phone::before{z-index:2}
 .blur .tile{filter:blur(5px)}
 .lockmsg{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,23,42,.5);color:#fff;font-weight:800;font-size:1.15rem;text-align:center;padding:10px}
 .note{font-size:.85rem;color:var(--mute)}
@@ -112,10 +114,36 @@ dialog h3{font-size:1.4rem;font-weight:800;margin-bottom:8px;padding-right:30px}
 dialog p{margin-bottom:12px;color:var(--mute)}
 .close{position:absolute;top:12px;right:14px;border:0;background:none;font-size:1.7rem;cursor:pointer;line-height:1;color:var(--ink);padding:6px}
 #lockerSlot{border:2px dashed var(--line);border-radius:12px;padding:18px;margin:12px 0;text-align:center;color:var(--mute);font-size:.9rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* LOADER */
+body.loading{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s,visibility .5s}
+#loader.done{opacity:0;visibility:hidden}
+.stage{height:150px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px}
+.ball{width:84px;height:84px;animation:hop .75s ease-in-out infinite alternate}
+.ball svg{width:100%;height:100%;animation:spin 1.6s linear infinite}
+.shadow{width:64px;height:8px;border-radius:50%;background:rgba(15,23,42,.16);animation:sh .75s ease-in-out infinite alternate}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-52px)}}
+@keyframes sh{from{transform:scaleX(1);opacity:1}to{transform:scaleX(.55);opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ltitle{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+.bar{width:min(240px,70vw);height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--a);transition:width .25s}
+.lpct{font-size:.85rem;color:var(--mute);font-weight:500}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.ball,.ball svg,.shadow{animation:none}}
 </style>
 </head>
-<body>
+<body class="loading">
+<noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
+<div id="loader" role="status" aria-live="polite">
+  <div class="stage">
+    <div class="ball"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><ellipse cx="50" cy="50" rx="44" ry="26" fill="#7c3f1d"/><path d="M10 50h13M77 50h13M38 50h24M42 43v14M50 43v14M58 43v14" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></g></svg></div>
+    <div class="shadow"></div>
+  </div>
+  <div class="ltitle">Gameday Walls</div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="lpct" id="lpct">Loading… 0%</div>
+</div>
+
 
 <div class="topbar" id="topbar"></div>
 
@@ -139,7 +167,7 @@ dialog p{margin-bottom:12px;color:var(--mute)}
       <li>iPhone and Android</li>
     </ul>
   </div>
-  <div class="phone" aria-hidden="true"><b id="phoneNum">88</b><span id="phoneName">Dallas</span></div>
+  <div class="phone" aria-hidden="true"><img id="phoneImg" alt="" width="540" height="960" onerror="this.style.display='none'"><b id="phoneNum">88</b><span id="phoneName">Dallas</span></div>
 </header>
 
 <section id="teams" class="soft">
@@ -218,12 +246,14 @@ dialog p{margin-bottom:12px;color:var(--mute)}
 <script>
 /* ===== EDIT: teams + your real download links ===== */
 const TEAMS = [
-  {id:"dal", name:"Dallas", a:"#003594", b:"#869397", num:"88", free:"dallas-free.zip", pro:"dallas-pro.zip"},
-  {id:"phi", name:"Eagles", a:"#004C54", b:"#A5ACAF", num:"11", free:"agles-free.zip", pro:"eagles-pro.zip"},
-  {id:"kc",  name:"Chiefs", a:"#E31837", b:"#FFB81C", num:"15", free:"chiefs-free.zip", pro:"chiefs-pro.zip"},
-  {id:"sf",  name:"49ers",  a:"#AA0000", b:"#B3995D", num:"85", free:"49ers-free.zip",  pro:"49ers-pro.zip"}
+  {id:"dal", name:"Dallas", a:"#003594", b:"#869397", num:"88", img:"img/dallas", free:"Dallas_free.zip", pro:"Dallas_pro.zip"},
+  {id:"phi", name:"Eagles", a:"#004C54", b:"#A5ACAF", num:"11", img:null, free:"Eagles_free.zip", pro:"Eagles_pro.zip"},
+  {id:"kc",  name:"Chiefs", a:"#E31837", b:"#FFB81C", num:"15", img:null, free:"Chiefs_free.zip", pro:"Chiefs_pro.zip"},
+  {id:"sf",  name:"49ers",  a:"#AA0000", b:"#B3995D", num:"85", img:null, free:"49ers_free.zip",  pro:"49ers_pro.zip"}
 ];
 const FEATURED = "dal"; // Pack of the Week: change weekly
+/* img = image prefix. Files: img/dallas-1.jpg .. dallas-6.jpg (free)
+   and img/dallas-pro-1.jpg .. dallas-pro-6.jpg (pro preview). null = no photos yet */
 /* ================================================== */
 
 const $ = id => document.getElementById(id);
@@ -233,10 +263,19 @@ function track(e,d){
   try{ if(window.gtag) gtag("event",e,d||{}); }catch(x){}
   try{ if(window.plausible) plausible(e,{props:d||{}}); }catch(x){}
 }
-function tiles(t,n){
-  let h=""; for(let i=1;i<=n;i++) h+=`<div class="tile"><b>${t.num}</b><span>${t.name} ${String(i).padStart(2,"0")}</span></div>`;
+function tiles(t,n,pro){
+  let h="";
+  for(let i=1;i<=n;i++){
+    let im="";
+    if(t.img){
+      const free=`${t.img}-${i}.jpg`, src=pro?`${t.img}-pro-${i}.jpg`:free;
+      im=`<img src="${src}" ${pro?`data-fb="${free}"`:""} alt="${t.name} wallpaper ${i}" width="540" height="960" onerror="imgFail(this)">`;
+    }
+    h+=`<div class="tile">${im}<b>${t.num}</b><span>${t.name} ${String(i).padStart(2,"0")}</span></div>`;
+  }
   return h;
 }
+function imgFail(el){ if(el.dataset.fb && !el.dataset.t){el.dataset.t=1;el.src=el.dataset.fb}else el.remove(); }
 function isOpen(t){ try{return localStorage.getItem("pro_"+t.id)==="1"}catch(e){return false} }
 
 $("topbar").textContent = "This week's featured pack: " + (TEAMS.find(t=>t.id===FEATURED)||TEAMS[0]).name;
@@ -253,12 +292,14 @@ TEAMS.forEach(t=>{
 function render(){
   const s=document.documentElement.style;
   s.setProperty("--a",cur.a); s.setProperty("--b",cur.b);
+  const pi=$("phoneImg");
+  if(cur.img){pi.style.display="";pi.src=cur.img+"-1.jpg"}else{pi.style.display="none"}
   $("phoneNum").textContent=cur.num; $("phoneName").textContent=cur.name;
   $("freeSub").textContent="6 free "+cur.name+" wallpapers. Instant download.";
   $("proSub").textContent="30 wallpapers in 4K: the full "+cur.name+" collection.";
-  $("freeGrid").innerHTML=tiles(cur,6);
+  $("freeGrid").innerHTML=tiles(cur,6,false);
   const o=isOpen(cur);
-  $("proGrid").innerHTML=tiles(cur,6)+(o?"":'<div class="lockmsg">30 wallpapers in 4K</div>');
+  $("proGrid").innerHTML=tiles(cur,6,true)+(o?"":'<div class="lockmsg">30 wallpapers in 4K</div>');
   $("freeBtn").href=cur.free; $("proDownload").href=cur.pro;
   $("weeklyTag").textContent=cur.id===FEATURED?"Pack of the week":"Team pack";
   $("proBtn").classList.toggle("hidden",o); $("proNote").classList.toggle("hidden",o);
@@ -284,6 +325,30 @@ if(location.search.includes("demo")){
   $("demoUnlock").onclick=window.onLockerComplete;
 }
 render();
+
+/* loader: wait for all images, then reveal the page */
+(function(){
+  const t0=performance.now(), imgs=[...document.images], total=imgs.length;
+  const bar=$("barFill"), pct=$("lpct"); let n=0, done=false;
+  function finish(){
+    if(done) return; done=true;
+    setTimeout(()=>{
+      $("loader").classList.add("done"); document.body.classList.remove("loading");
+      setTimeout(()=>{const l=$("loader"); if(l) l.remove()},700);
+    }, Math.max(0, 700-(performance.now()-t0)));
+  }
+  function step(){
+    n++; const p=Math.min(100,Math.round(n/total*100));
+    bar.style.width=p+"%"; pct.textContent="Loading… "+p+"%";
+    if(n>=total) finish();
+  }
+  if(!total){finish();return}
+  imgs.forEach(im=>{
+    if(im.complete) step();
+    else{im.addEventListener("load",step,{once:true});im.addEventListener("error",step,{once:true})}
+  });
+  setTimeout(finish,8000); /* never get stuck */
+})();
 </script>
 </body>
 </html>
