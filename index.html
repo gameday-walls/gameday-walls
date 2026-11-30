@@ -272,8 +272,8 @@ const TEAMS = [
   {id:"sf",  name:"49ers",  a:"#AA0000", b:"#B3995D", num:"85", img:"img/49ers", free:"49ers_free.zip",  pro:"49ers_pro.zip"}
 ];
 const FEATURED = "dal"; // Pack of the Week: change weekly
-/* img = image prefix. Files: img/dallas-1.jpg .. dallas-6.jpg (free)
-   and img/dallas-pro-1.jpg .. dallas-pro-6.jpg (pro preview). null = no photos yet */
+/* img = image prefix. Files: img/dallas1.webp .. dallas6.webp (free)
+   and img/dallaspro1.webp .. dallaspro6.webp (pro preview). null = no photos yet */
 /* ================================================== */
 
 const $ = id => document.getElementById(id);
@@ -288,7 +288,7 @@ function tiles(t,n,pro){
   for(let i=1;i<=n;i++){
     let im="";
     if(t.img){
-      const free=`${t.img}-${i}.jpg`, src=pro?`${t.img}-pro-${i}.jpg`:free;
+      const free=`${t.img}${i}.webp`, src=pro?`${t.img}pro${i}.webp`:free;
       im=`<img src="${src}" ${pro?`data-fb="${free}" loading="lazy"`:'fetchpriority="high"'} decoding="async" alt="${t.name} wallpaper ${i}" width="540" height="960" onload="this.classList.add('ok')" onerror="imgFail(this)">`;
     }
     h+=`<div class="tile">${im}<b>${t.num}</b><span>${t.name} ${String(i).padStart(2,"0")}</span></div>`;
@@ -314,7 +314,7 @@ function render(){
   s.setProperty("--a",cur.a); s.setProperty("--b",cur.b);
   const pi=$("phoneImg");
   if(cur.img){
-    pi.style.display=""; const ns=cur.img+"-1.jpg";
+    pi.style.display=""; const ns=cur.img+"1.webp";
     if(pi.getAttribute("src")!==ns){pi.classList.remove("ok");pi.src=ns}
   }else{pi.style.display="none"}
   $("phoneNum").textContent=cur.num; $("phoneName").textContent=cur.name;
@@ -355,8 +355,8 @@ render();
 function preloadOthers(){
   if(navigator.connection && navigator.connection.saveData) return;
   const urls=[];
-  TEAMS.forEach(t=>{ if(t.id===FEATURED||!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}-${i}.jpg`); });   /* free previews first */
-  TEAMS.forEach(t=>{ if(!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}-pro-${i}.jpg`); });                 /* then pro previews */
+  TEAMS.forEach(t=>{ if(t.id===FEATURED||!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}${i}.webp`); });   /* free previews first */
+  TEAMS.forEach(t=>{ if(!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}pro${i}.webp`); });                 /* then pro previews */
   let k=0;
   function next(){
     if(k>=urls.length) return;
