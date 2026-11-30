@@ -269,7 +269,7 @@ function tiles(team,count,isFull){
   const freeSrc=`${team.img}${i}.webp`;
   const src=isFull?`${team.img}pro${i}.webp`:freeSrc;
   const fallback=isFull?`data-fallback="${freeSrc}"`:"";
-  html+=`<div class="tile"><img src="${src}" ${fallback} loading="lazy" decoding="async" alt="${team.name} wallpaper ${i}" width="540" height="960"><span>${team.name} · ${String(i).padStart(2,"0")}</span></div>`;
+  html+=`<div class="tile"><img src="${src}" ${fallback} loading="lazy" decoding="async" alt="${team.name} wallpaper ${i}" width="540" height="960" onload="this.classList.add('ok')"><span>${team.name} · ${String(i).padStart(2,"0")}</span></div>`;
  }
  return html;
 }
