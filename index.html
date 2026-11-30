@@ -109,7 +109,15 @@ footer a{color:inherit}
 footer p+p{margin-top:10px}
 
 /* MODAL */
-dialog{border:0;border-radius:var(--r);padding:26px;max-width:460px;width:calc(100% - 28px);font-family:inherit;color:var(--ink)}
+dialog{border:0;position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom));font-family:inherit;color:var(--ink);box-shadow:0 -10px 40px rgba(15,23,42,.25)}
+dialog[open]{animation:sheet .3s ease-out}
+dialog::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:-10px auto 16px}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+.promo{background:var(--a);color:#fff}
+.promo .wrap{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding-block:18px}
+@media(min-width:760px){.promo .wrap{flex-direction:row;justify-content:space-between;text-align:left}}
+.promo .btn.main{background:#fff;color:var(--a);border-color:#fff}
+.offer{align-self:flex-start;background:color-mix(in srgb,var(--a) 12%,#fff);color:var(--a);font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:99px}
 dialog::backdrop{background:rgba(15,23,42,.6)}
 dialog h3{font-size:1.4rem;font-weight:800;margin-bottom:8px;padding-right:30px}
 dialog p{margin-bottom:12px;color:var(--mute)}
@@ -166,12 +174,19 @@ body.loading{overflow:hidden}
     </div>
     <ul class="ticks">
       <li>Free pack, no sign-up</li>
-      <li>Instant download</li>
+      <li>+99 more with a quick sign-up</li>
       <li>iPhone and Android</li>
     </ul>
   </div>
   <div class="phone" aria-hidden="true"><img id="phoneImg" alt="" width="540" height="960" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.style.display='none'"><b id="phoneNum">88</b><span id="phoneName">Dallas</span></div>
 </header>
+
+<div class="promo">
+  <div class="wrap">
+    <div><strong>+99 wallpapers, free.</strong> Unlock the full Pro pack with a quick sign-up. It takes seconds.</div>
+    <a class="btn main auto" href="#teams">See the Pro pack</a>
+  </div>
+</div>
 
 <section id="teams" class="soft">
   <div class="wrap">
@@ -190,13 +205,14 @@ body.loading{overflow:hidden}
       </article>
 
       <article class="pack best">
-        <span class="tag">Full collection</span>
+        <span class="tag">+99 wallpapers</span>
         <h3>Pro pack</h3>
         <p class="sub" id="proSub"></p>
+        <span class="offer" id="proOffer">FREE with a quick sign-up · Takes seconds</span>
         <div class="grid blur" id="proGrid"></div>
         <a class="btn main hidden" id="proDownload" href="#" download>Download Pro pack</a>
-        <button class="btn" id="proBtn" type="button">Get the Pro pack free</button>
-        <p class="note" id="proNote">Requires a quick sign-up with your email and ZIP code. You may receive offers by email.</p>
+        <button class="btn main" id="proBtn" type="button">Get +99 wallpapers free</button>
+        <p class="note" id="proNote">Email and ZIP required. That’s how we keep our packs free. You may receive offers by email.</p>
       </article>
     </div>
   </div>
@@ -219,7 +235,7 @@ body.loading{overflow:hidden}
     <h2>Questions</h2>
     <p class="lead">Quick answers before you download.</p>
     <details><summary>Is the free pack really free?</summary><p>Yes. No payment and no email for the free pack.</p></details>
-    <details><summary>Why do the Pro packs ask for my email and ZIP code?</summary><p>The Pro packs are unlocked through a short sign-up offered by our partners. That is how we keep the site free. You get the pack after you complete it.</p></details>
+    <details><summary>Why do the Pro packs ask for my email and ZIP code?</summary><p>The Pro pack (+99 wallpapers) is unlocked through a short sign-up offered by our partners. It takes seconds. That is how we keep the site free. You get the pack after you complete it.</p></details>
     <details><summary>Will I get emails?</summary><p>You may receive offers from our partners by email. You can unsubscribe at any time.</p></details>
     <details><summary>Are these official NFL wallpapers?</summary><p>No. They are fan-made designs and are not affiliated with or endorsed by the NFL or any team.</p></details>
     <details><summary>Something went wrong. Who do I contact?</summary><p>Email us at the address below and we will help.</p></details>
@@ -235,8 +251,9 @@ body.loading{overflow:hidden}
 
 <dialog id="lockerModal">
   <button class="close" id="closeModal" aria-label="Close">&times;</button>
-  <h3 id="modalTitle">Get the Pro pack</h3>
-  <p>Complete the short sign-up below to unlock your pack. It asks for your <strong>email and ZIP code</strong>. By continuing you agree to receive offers by email. You can unsubscribe at any time.</p>
+  <h3 id="modalTitle">Unlock +99 wallpapers free</h3>
+  <p><strong>Quick 1-step sign-up. Takes seconds.</strong></p>
+  <p class="note">Email and ZIP required. That’s how we keep our packs free. By continuing you agree to receive offers by email. You can unsubscribe at any time.</p>
 
   <!-- ▼▼ PASTE YOUR CPA LOCKER CODE HERE (CPAGrip / OGAds / AdBlueMedia) ▼▼ -->
   <div id="lockerSlot">Locker goes here</div>
@@ -302,16 +319,16 @@ function render(){
   }else{pi.style.display="none"}
   $("phoneNum").textContent=cur.num; $("phoneName").textContent=cur.name;
   $("freeSub").textContent="6 free "+cur.name+" wallpapers. Instant download.";
-  $("proSub").textContent="30 wallpapers in 4K: the full "+cur.name+" collection.";
+  $("proSub").textContent="+99 wallpapers in 4K: the full "+cur.name+" collection.";
   $("freeGrid").innerHTML=tiles(cur,6,false);
   const o=isOpen(cur);
-  $("proGrid").innerHTML=tiles(cur,6,true)+(o?"":'<div class="lockmsg">30 wallpapers in 4K</div>');
+  $("proGrid").innerHTML=tiles(cur,6,true)+(o?"":'<div class="lockmsg">+99 wallpapers</div>');
   $("freeBtn").href=cur.free; $("proDownload").href=cur.pro;
   $("weeklyTag").textContent=cur.id===FEATURED?"Pack of the week":"Team pack";
-  $("proBtn").classList.toggle("hidden",o); $("proNote").classList.toggle("hidden",o);
+  $("proBtn").classList.toggle("hidden",o); $("proNote").classList.toggle("hidden",o); $("proOffer").classList.toggle("hidden",o);
   $("proDownload").classList.toggle("hidden",!o);
   $("proGrid").classList.toggle("blur",!o);
-  $("modalTitle").textContent="Get the "+cur.name+" Pro pack";
+  $("modalTitle").textContent="Unlock +99 "+cur.name+" wallpapers free";
   document.querySelectorAll(".team").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===cur.id));
 }
 
@@ -320,6 +337,7 @@ $("proDownload").addEventListener("click",()=>track("pro_download",{team:cur.id}
 const modal=$("lockerModal");
 $("proBtn").onclick=()=>{track("pro_click",{team:cur.id});modal.showModal()};
 $("closeModal").onclick=()=>modal.close();
+modal.addEventListener("click",e=>{const r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)modal.close()});
 
 /* call when the CPA locker confirms the offer is completed */
 window.onLockerComplete=function(){
