@@ -332,6 +332,22 @@ if(location.search.includes("demo")){
 }
 render();
 
+/* after the page is shown: quietly preload the other teams in the background,
+   so when someone taps a team its images appear instantly */
+function preloadOthers(){
+  if(navigator.connection && navigator.connection.saveData) return;
+  const urls=[];
+  TEAMS.forEach(t=>{ if(t.id===FEATURED||!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}-${i}.jpg`); });   /* free previews first */
+  TEAMS.forEach(t=>{ if(!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}-pro-${i}.jpg`); });                 /* then pro previews */
+  let k=0;
+  function next(){
+    if(k>=urls.length) return;
+    const im=new Image(); im.fetchPriority="low";
+    im.onload=im.onerror=next; im.src=urls[k++];
+  }
+  for(let c=0;c<3;c++) next();   /* 3 at a time, so Dallas stays fast */
+}
+
 /* loader: wait only for the first-screen images (phone + free pack), the rest load lazily */
 (function(){
   const t0=performance.now(), imgs=[$("phoneImg"),...$("freeGrid").querySelectorAll("img")].filter(i=>i&&i.getAttribute("src")&&i.style.display!=="none"), total=imgs.length;
@@ -341,6 +357,7 @@ render();
     setTimeout(()=>{
       $("loader").classList.add("done"); document.body.classList.remove("loading");
       setTimeout(()=>{const l=$("loader"); if(l) l.remove()},700);
+      (window.requestIdleCallback||setTimeout)(preloadOthers,400);
     }, Math.max(0, 700-(performance.now()-t0)));
   }
   function step(){
