@@ -345,27 +345,33 @@ function offerLink(){
 }
 /* ===== AdBlueMedia locker (your code) ===== */
 function loadLocker(){
-  if(window.__lockerLoading) return; window.__lockerLoading=true;
+  if(window.__lockerScript) return window.__lockerScript;
   window.ykYAf_utf_zxnpPc={"it":4644338,"key":"bdd14"};
   const sc=document.createElement("script");
   sc.src="https://d18k3i06xdslhs.cloudfront.net/2d02f22.js"; sc.async=true;
   document.head.appendChild(sc);
+  return window.__lockerScript=sc;
 }
-function openLocker(){
-  try{ if(typeof _Jl==="function"){ _Jl(); return true; } }catch(e){}
-  return false;
+const lockerReady=()=>typeof _Jl==="function";
+/* wait (max 4s) for the locker script, then run cb(true/false) */
+function whenLocker(cb){
+  if(lockerReady()){cb(true);return}
+  const sc=loadLocker(); let done=false, iv, to;
+  const fin=()=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);cb(lockerReady())};
+  iv=setInterval(()=>{if(lockerReady())fin()},100);
+  to=setTimeout(fin,4000);
+  sc.addEventListener("error",fin);
 }
 $("proBtn").onclick=()=>{
   track("pro_click",{team:cur.id});
-  try{localStorage.setItem("pending",cur.id)}catch(e){}
-  loadLocker();
-  if(openLocker()){
-    track("locker_open",{team:cur.id});
-  }else{
-    /* fallback if the locker script is blocked or not loaded yet: bottom sheet + direct offer link */
-    $("offerBtn").href=offerLink();
-        modal.showModal();
-  }
+  const btn=$("proBtn"), label=btn.textContent;
+  btn.disabled=true; btn.textContent="Loading…";
+  whenLocker(ok=>{
+    btn.disabled=false; btn.textContent=label;
+    if(ok){ try{ _Jl(); track("locker_open",{team:cur.id}); return; }catch(e){} }
+    /* fallback only if the locker really cannot load (e.g. blocked): bottom sheet + direct offer link */
+    $("offerBtn").href=offerLink(); modal.showModal();
+  });
 };
 $("offerBtn").addEventListener("click",()=>{
   track("offer_click",{team:cur.id});
@@ -380,6 +386,7 @@ window.onLockerComplete=function(){
   track("pro_unlocked",{team:cur.id}); modal.close(); render();
 };
 render();
+loadLocker();
 
 /* after the page is shown: quietly preload the other teams in the background,
    so when someone taps a team its images appear instantly */
