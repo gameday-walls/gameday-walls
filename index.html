@@ -346,13 +346,13 @@ function offerLink(){
 /* ===== AdBlueMedia locker (your code) ===== */
 function loadLocker(){
   if(window.__lockerScript) return window.__lockerScript;
-  window.ykYAf_utf_zxnpPc={"it":4644338,"key":"bdd14"};
+  window.tsQhU_TFZ_JYADsc={"it":4644386,"key":"a1553"};
   const sc=document.createElement("script");
-  sc.src="https://d18k3i06xdslhs.cloudfront.net/2d02f22.js"; sc.async=true;
+  sc.src="https://d1chbu4sfo2xhu.cloudfront.net/e401619.js"; sc.async=true;
   document.head.appendChild(sc);
   return window.__lockerScript=sc;
 }
-const lockerReady=()=>typeof _Jl==="function";
+const lockerReady=()=>typeof _ZU==="function";
 /* wait (max 4s) for the locker script, then run cb(true/false) */
 function whenLocker(cb){
   if(lockerReady()){cb(true);return}
@@ -368,7 +368,7 @@ $("proBtn").onclick=()=>{
   btn.disabled=true; btn.textContent="Loading…";
   whenLocker(ok=>{
     btn.disabled=false; btn.textContent=label;
-    if(ok){ try{ _Jl(); track("locker_open",{team:cur.id}); return; }catch(e){} }
+    if(ok){ try{ _ZU(); track("locker_open",{team:cur.id}); return; }catch(e){} }
     /* fallback only if the locker really cannot load (e.g. blocked): bottom sheet + direct offer link */
     $("offerBtn").href=offerLink(); modal.showModal();
   });
