@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gameday Walls – Free NFL Wallpapers for Your Phone</title>
-<meta name="description" content="Free NFL wallpaper packs for iPhone and Android. Pick your team and download instantly. New pack every week.">
+<meta name="description" content="Free NFL wallpaper packs for iPhone and Android. Pick your team and download instantly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -159,8 +159,6 @@ body.loading{overflow:hidden}
 </div>
 
 
-<div class="topbar" id="topbar"></div>
-
 <nav>
   <div class="wrap">
     <div class="logo">Gameday Walls</div>
@@ -170,10 +168,10 @@ body.loading{overflow:hidden}
 
 <header class="wrap hero">
   <div>
-    <h1 id="heroTitle">Free NFL wallpapers for your phone</h1>
-    <p class="sub">Download in seconds. Made for iPhone and Android. A new team pack every week.</p>
+    <h1>Free NFL wallpapers for your phone</h1>
+    <p class="sub">Pick your team and download in seconds. Made for iPhone and Android.</p>
     <div class="cta">
-      <a class="btn main auto" id="heroCta" href="#freePack">Get the free pack</a>
+      <a class="btn main auto" href="#teams">Choose your team</a>
     </div>
     <ul class="ticks">
       <li>Free pack, no sign-up</li>
@@ -258,11 +256,10 @@ body.loading{overflow:hidden}
   <p><strong>Quick 1-step form. Takes seconds.</strong></p>
   <p class="note">Email and ZIP required. That’s how we keep our packs free. By continuing you agree to receive offers by email. You can unsubscribe at any time.</p>
 
-  <!-- ▼▼ PASTE YOUR CPA LOCKER CODE HERE (CPAGrip / OGAds / AdBlueMedia) ▼▼ -->
-  <div id="lockerSlot">Locker goes here</div>
-  <!-- ▲▲ END LOCKER ▲▲ -->
-
-  <button class="btn hidden" id="demoUnlock" type="button">Simulate completed offer (test only)</button>
+  <div id="step1">
+    <a class="btn main" id="offerBtn" href="#" target="_blank" rel="noopener sponsored">Continue to the form</a>
+    <p class="note" style="margin-top:10px">The form opens in a new tab.</p>
+  </div>
   <p class="note">Trouble unlocking? Email us and we will send the pack.</p>
 </dialog>
 
@@ -274,13 +271,13 @@ const TEAMS = [
   {id:"kc",  name:"Chiefs", a:"#E31837", b:"#FFB81C", num:"15", img:"img/Chiefs", free:"Chiefs_free.zip", pro:"Chiefs_pro.zip"},
   {id:"sf",  name:"49ers",  a:"#AA0000", b:"#B3995D", num:"85", img:"img/49ers", free:"49ers_free.zip",  pro:"49ers_pro.zip"}
 ];
-const FEATURED = "dal"; // Pack of the Week: change weekly
+const START = "dal"; // the team shown first
 /* img = image prefix. Files: img/dallas1.webp .. dallas6.webp (free)
    and img/dallaspro1.webp .. dallaspro6.webp (pro preview). null = no photos yet */
 /* ================================================== */
 
 const $ = id => document.getElementById(id);
-let cur = TEAMS.find(t => t.id === FEATURED) || TEAMS[0];
+let cur = TEAMS.find(t => t.id === START) || TEAMS[0];
 
 function track(e,d){
   try{ if(window.gtag) gtag("event",e,d||{}); }catch(x){}
@@ -299,18 +296,17 @@ function tiles(t,n,pro){
   return h;
 }
 function imgFail(el){ if(el.dataset.fb && !el.dataset.t){el.dataset.t=1;el.src=el.dataset.fb}else el.remove(); }
-function isOpen(t){ try{return localStorage.getItem("pro_"+t.id)==="1"}catch(e){return false} }
+/* the Pro pack is delivered on the locker's own page, so it is never "open" here:
+   always show the blurred preview and the locker button (and clear old test unlocks) */
+function isOpen(t){ return false }
+try{ TEAMS.forEach(t=>localStorage.removeItem("pro_"+t.id)); localStorage.removeItem("pending"); }catch(e){}
 
-const FT=(TEAMS.find(t=>t.id===FEATURED)||TEAMS[0]);
-$("topbar").textContent = "This week's featured pack: " + FT.name;
-$("heroTitle").textContent = "Free " + FT.name + " wallpapers for your phone";
-$("heroCta").textContent = "Get the free " + FT.name + " pack";
 
 TEAMS.forEach(t=>{
   const b=document.createElement("button");
   b.className="team"; b.dataset.id=t.id;
   b.style.setProperty("--ta",t.a); b.style.setProperty("--tb",t.b);
-  b.innerHTML=`<i>${t.img?`<img src="${t.img}logo.webp" alt="${t.name} logo" width="200" height="200" onerror="this.remove()">`:""}</i><span>${t.name}<small>${t.id===FEATURED?"Pack of the week":"Team pack"}</small></span>`;
+  b.innerHTML=`<i>${t.img?`<img src="${t.img}logo.webp" alt="${t.name} logo" width="200" height="200" onerror="this.remove()">`:""}</i><span>${t.name}<small>Team pack</small></span>`;
   b.onclick=()=>{cur=t;render();track("team_view",{team:t.id})};
   $("teamList").appendChild(b);
 });
@@ -330,7 +326,7 @@ function render(){
   const o=isOpen(cur);
   $("proGrid").innerHTML=tiles(cur,6,true)+(o?"":'<div class="lockmsg">+99 wallpapers</div>');
   $("freeBtn").href=cur.free; $("proDownload").href=cur.pro;
-  $("weeklyTag").textContent=cur.id===FEATURED?"Pack of the week":"Team pack";
+  $("weeklyTag").textContent="Team pack";
   $("proBtn").classList.toggle("hidden",o); $("proNote").classList.toggle("hidden",o); $("proOffer").classList.toggle("hidden",o);
   $("proDownload").classList.toggle("hidden",!o);
   $("proGrid").classList.toggle("blur",!o);
@@ -341,19 +337,48 @@ function render(){
 $("freeBtn").addEventListener("click",()=>track("free_download",{team:cur.id}));
 $("proDownload").addEventListener("click",()=>track("pro_download",{team:cur.id}));
 const modal=$("lockerModal");
-$("proBtn").onclick=()=>{track("pro_click",{team:cur.id});modal.showModal()};
+/* ===== YOUR OFFER LINK (s1 = team, s2 = source: change if you want) ===== */
+const OFFER_URL="https://tri.hoprly.com/a?p=o0J6p3Fa9UhevMr&o=f0J7dOXsoHK1EHJ&s1=SUBID1HERE&s2=SUBID2HERE";
+function offerLink(){
+  try{const u=new URL(OFFER_URL);u.searchParams.set("s1",cur.id);u.searchParams.set("s2","site");return u.toString()}
+  catch(e){return OFFER_URL}
+}
+/* ===== AdBlueMedia locker (your code) ===== */
+function loadLocker(){
+  if(window.__lockerLoading) return; window.__lockerLoading=true;
+  window.ykYAf_utf_zxnpPc={"it":4644338,"key":"bdd14"};
+  const sc=document.createElement("script");
+  sc.src="https://d18k3i06xdslhs.cloudfront.net/2d02f22.js"; sc.async=true;
+  document.head.appendChild(sc);
+}
+function openLocker(){
+  try{ if(typeof _Jl==="function"){ _Jl(); return true; } }catch(e){}
+  return false;
+}
+$("proBtn").onclick=()=>{
+  track("pro_click",{team:cur.id});
+  try{localStorage.setItem("pending",cur.id)}catch(e){}
+  loadLocker();
+  if(openLocker()){
+    track("locker_open",{team:cur.id});
+  }else{
+    /* fallback if the locker script is blocked or not loaded yet: bottom sheet + direct offer link */
+    $("offerBtn").href=offerLink();
+        modal.showModal();
+  }
+};
+$("offerBtn").addEventListener("click",()=>{
+  track("offer_click",{team:cur.id});
+});
+
 $("closeModal").onclick=()=>modal.close();
 modal.addEventListener("click",e=>{const r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)modal.close()});
 
-/* call when the CPA locker confirms the offer is completed */
+/* unlocks the Pro pack for the chosen team */
 window.onLockerComplete=function(){
   try{localStorage.setItem("pro_"+cur.id,"1")}catch(e){}
   track("pro_unlocked",{team:cur.id}); modal.close(); render();
 };
-if(location.search.includes("demo")){
-  $("demoUnlock").classList.remove("hidden");
-  $("demoUnlock").onclick=window.onLockerComplete;
-}
 render();
 
 /* after the page is shown: quietly preload the other teams in the background,
@@ -361,7 +386,7 @@ render();
 function preloadOthers(){
   if(navigator.connection && navigator.connection.saveData) return;
   const urls=[];
-  TEAMS.forEach(t=>{ if(t.id===FEATURED||!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}${i}.webp`); });   /* free previews first */
+  TEAMS.forEach(t=>{ if(t.id===START||!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}${i}.webp`); });   /* free previews first */
   TEAMS.forEach(t=>{ if(!t.img) return; for(let i=1;i<=6;i++) urls.push(`${t.img}pro${i}.webp`); });                 /* then pro previews */
   let k=0;
   function next(){
@@ -382,6 +407,7 @@ function preloadOthers(){
       $("loader").classList.add("done"); document.body.classList.remove("loading");
       setTimeout(()=>{const l=$("loader"); if(l) l.remove()},700);
       (window.requestIdleCallback||setTimeout)(preloadOthers,400);
+      (window.requestIdleCallback||setTimeout)(loadLocker,200);
     }, Math.max(0, 700-(performance.now()-t0)));
   }
   function step(){
