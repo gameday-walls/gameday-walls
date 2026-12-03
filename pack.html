@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Get your +99 wallpapers – Gameday Walls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--mute:#5b6678;--line:#e2e8f0;--soft:#f6f8fb;--a:#003594;--b:#869397;--r:16px}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;color:var(--ink);background:var(--soft);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+nav{background:#fff;border-bottom:1px solid var(--line)}
+nav div{max-width:760px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+main{max-width:760px;margin:0 auto;padding:34px 20px 60px}
+.badge{display:inline-block;background:color-mix(in srgb,var(--a) 12%,#fff);color:var(--a);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.lead{color:var(--mute);margin:10px 0 26px;font-size:1.08rem}
+.teams{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.teams{grid-template-columns:repeat(4,1fr);gap:16px}}
+.team{font:inherit;text-align:left;border:2px solid var(--line);border-radius:var(--r);background:#fff;padding:0;cursor:pointer;overflow:hidden;color:var(--ink);transition:transform .15s,border-color .15s}
+.team:hover{transform:translateY(-2px);border-color:var(--ta)}
+.team i{display:flex;align-items:center;justify-content:center;height:96px;background:linear-gradient(160deg,var(--ta),var(--tb))}
+.team i img{max-width:62%;max-height:78%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.team span{display:block;padding:12px 14px;font-weight:700}
+.card{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:22px}
+.chip{display:inline-flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}
+.chip i{width:38px;height:38px;border-radius:10px;background:linear-gradient(160deg,var(--ta),var(--tb));display:flex;align-items:center;justify-content:center}
+.chip i img{max-width:70%;max-height:70%;object-fit:contain}
+label{display:block;font-weight:700;margin-bottom:8px}
+input[type=email]{width:100%;font:inherit;font-size:1.05rem;padding:15px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=email]:focus{outline:3px solid #f59e0b;outline-offset:1px;border-color:var(--ta)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;font:inherit;font-weight:700;font-size:1.05rem;min-height:54px;padding:0 24px;border-radius:12px;border:2px solid var(--ta);background:var(--ta);color:#fff;cursor:pointer;margin-top:14px}
+.btn:disabled{opacity:.6;cursor:wait}
+.link{background:none;border:0;font:inherit;color:var(--mute);text-decoration:underline;cursor:pointer;margin-top:14px;padding:6px 0}
+.note{font-size:.85rem;color:var(--mute);margin-top:12px}
+.err{color:#b91c1c;font-size:.92rem;margin-top:10px;font-weight:600}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.hidden{display:none!important}
+.done{text-align:center;padding:30px 22px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--ta);color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 16px}
+footer{max-width:760px;margin:0 auto;padding:0 20px 40px;font-size:.8rem;color:var(--mute)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<nav><div>Gameday Walls</div></nav>
+
+<main>
+  <!-- STEP 1: choose team -->
+  <section id="stepTeam">
+    <span class="badge">You’re in</span>
+    <h1>Choose your team</h1>
+    <p class="lead">We’ll send your +99 wallpapers to your email in seconds.</p>
+    <div class="teams" id="teamList"></div>
+  </section>
+
+  <!-- STEP 2: email -->
+  <section id="stepEmail" class="hidden">
+    <span class="badge">Almost there</span>
+    <h1>Where should we send it?</h1>
+    <p class="lead">Your +99 wallpapers will arrive in your inbox in seconds.</p>
+    <form class="card" id="form" novalidate>
+      <div class="chip"><i id="chipLogo"></i><span id="chipName"></span></div>
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="send" type="submit">Send my +99 wallpapers</button>
+      <p class="err hidden" id="err"></p>
+      <p class="note">We’ll email your download link to this address. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+      <button class="link" type="button" id="back">Change team</button>
+    </form>
+  </section>
+
+  <!-- STEP 3: done -->
+  <section id="stepDone" class="hidden">
+    <div class="card done">
+      <div class="tick">✓</div>
+      <h1 style="font-size:1.8rem">Check your inbox</h1>
+      <p class="lead" style="margin-bottom:6px">We sent your <strong id="doneTeam"></strong> pack to <strong id="doneEmail"></strong>.</p>
+      <p class="note">It arrives in seconds. If you don’t see it, check Spam or Promotions.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Fan-made project. Not affiliated with or endorsed by the NFL or any team.</footer>
+
+<script>
+/* ===== PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE ===== */
+const ENDPOINT = "PASTE_APPS_SCRIPT_URL_HERE";
+
+const TEAMS=[
+  {id:"dal",name:"Dallas",a:"#003594",b:"#869397",img:"img/dallas"},
+  {id:"phi",name:"Eagles",a:"#004C54",b:"#A5ACAF",img:"img/eagles"},
+  {id:"kc", name:"Chiefs",a:"#E31837",b:"#FFB81C",img:"img/Chiefs"},
+  {id:"sf", name:"49ers", a:"#AA0000",b:"#B3995D",img:"img/49ers"}
+];
+const $=id=>document.getElementById(id);
+let team=null;
+
+function logo(t){return `<img src="${t.img}logo.webp" alt="" onerror="this.remove()">`}
+TEAMS.forEach(t=>{
+  const b=document.createElement("button");
+  b.className="team"; b.type="button";
+  b.style.setProperty("--ta",t.a); b.style.setProperty("--tb",t.b);
+  b.innerHTML=`<i>${logo(t)}</i><span>${t.name}</span>`;
+  b.onclick=()=>choose(t);
+  $("teamList").appendChild(b);
+});
+
+function show(id){["stepTeam","stepEmail","stepDone"].forEach(x=>$(x).classList.toggle("hidden",x!==id)); window.scrollTo({top:0,behavior:"smooth"})}
+function choose(t){
+  team=t;
+  const s=document.documentElement.style; s.setProperty("--ta",t.a); s.setProperty("--tb",t.b);
+  $("chipLogo").innerHTML=logo(t); $("chipName").textContent=t.name+" +99 pack";
+  $("err").classList.add("hidden"); show("stepEmail"); setTimeout(()=>$("email").focus(),250);
+}
+$("back").onclick=()=>show("stepTeam");
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=$("email").value.trim(), err=$("err");
+  err.classList.add("hidden");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent="Please enter a valid email address.";err.classList.remove("hidden");return}
+  if(ENDPOINT.includes("PASTE_")){console.error("Set ENDPOINT to your Apps Script URL");err.textContent="Something went wrong. Please try again in a moment.";err.classList.remove("hidden");return}
+  const btn=$("send"); btn.disabled=true; btn.textContent="Sending…";
+  try{
+    await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:new URLSearchParams({email,team:team.id,website:$("website").value})});
+    $("doneTeam").textContent=team.name; $("doneEmail").textContent=email; show("stepDone");
+  }catch(x){
+    err.textContent="Connection problem. Please check your internet and try again."; err.classList.remove("hidden");
+  }
+  btn.disabled=false; btn.textContent="Send my +99 wallpapers";
+});
+</script>
+</body>
+</html>
